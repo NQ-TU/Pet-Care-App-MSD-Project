@@ -2,7 +2,7 @@
 <resources>
 
     <!--    Test blue color below as 'background'-->
-    <color name="colorPrimary">#37d6fe</color>
+    <color name="colorPrimary">#A3CAC8</color>
     <color name="darkerBlue">#1CA3C9</color>
 
     <!-- Added in extra colours here to make things slightly easier -->

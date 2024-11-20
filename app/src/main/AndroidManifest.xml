@@ -12,8 +12,19 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PetCareApp"
         tools:targetApi="31">
-
-<!--        New entry point for program, the splash screen.-->
+        <activity
+            android:name=".WalkActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FeedingLogsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PetProfilesActivity"
+            android:exported="true"
+            android:parentActivityName=".MainActivity" /> <!-- New entry point for program, the splash screen. -->
         <activity
             android:name=".SplashActivity"
             android:exported="true">
@@ -22,14 +33,10 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-
-<!--        Changed entry point from mainactivity to splash screen above.-->
+        </activity> <!-- Changed entry point from mainactivity to splash screen above. -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
-        </activity>
-
+            android:exported="true" />
     </application>
 
 </manifest>
