@@ -12,10 +12,13 @@
         android:id="@+id/pet_profile_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
+        android:layout_marginTop="4dp"
         android:background="?attr/colorPrimary"
-        app:titleTextColor="@android:color/white"
+        android:paddingBottom="30dp"
         app:layout_constraintTop_toTopOf="parent"
-        app:title="Pet Profiles" />
+        app:title="Pet Profiles"
+        app:titleTextColor="@android:color/white"
+        tools:layout_editor_absoluteX="48dp" />
 
     <TextView
         android:id="@+id/textViewNoPets"
@@ -33,9 +36,11 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewPets"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
         android:padding="16dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/pet_profile_toolbar"
         tools:listitem="@layout/item_pet_card" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

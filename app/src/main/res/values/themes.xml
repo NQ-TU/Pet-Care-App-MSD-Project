@@ -5,9 +5,9 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
-    <!-- Base application theme. -->
+    <!-- Base application theme (Light Mode) -->
     <style name="Theme.PetCareApp" parent="Base.Theme.PetCareApp">
-        <!-- Customize your theme here. -->
+        <!-- Light colour scheme-->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimary</item>
         <item name="colorAccent">@color/white</item>
