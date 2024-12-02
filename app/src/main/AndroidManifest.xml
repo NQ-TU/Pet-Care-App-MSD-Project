@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".PetCareApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -12,6 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PetCareApp"
         tools:targetApi="31">
+        <activity
+            android:name=".PetAddEdit"
+            android:exported="false" />
         <activity
             android:name=".WalkActivity"
             android:exported="false" />
@@ -23,7 +27,7 @@
             android:exported="false" />
         <activity
             android:name=".PetProfilesActivity"
-            android:exported="true"
+            android:exported="false"
             android:parentActivityName=".MainActivity" /> <!-- New entry point for program, the splash screen. -->
         <activity
             android:name=".SplashActivity"
