@@ -28,6 +28,14 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/textViewPetName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pet: [Pet Name]"
+                android:textSize="16sp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
                 android:id="@+id/textViewDistance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

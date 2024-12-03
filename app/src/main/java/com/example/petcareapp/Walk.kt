@@ -15,5 +15,7 @@ data class Walk(
     val steps: Int,
     val timestamp: Long,
     val routeJson: String, // JSON string representing the walk's route (list of coordinates).
-    val notes: String? // Optional notes added by the user about the walk.
+    val notes: String? = null, // Optional notes added by the user about the walk.
+    val petId: Int,
+    val petName: String
 )

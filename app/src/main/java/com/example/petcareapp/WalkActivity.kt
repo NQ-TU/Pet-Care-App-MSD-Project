@@ -3,7 +3,9 @@ package com.example.petcareapp
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.lifecycleScope
@@ -14,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.recyclerview.widget.ItemTouchHelper
+import kotlinx.coroutines.flow.firstOrNull
 
 /**
  * This activity is responsible for displaying a list of recorded walks and allowing users
@@ -39,9 +42,12 @@ class WalkActivity : AppCompatActivity() {
         // Button to start tracking a new walk
         val buttonGoForWalk = findViewById<Button>(R.id.buttonGoForWalk)
         buttonGoForWalk.setOnClickListener {
-            val intent = Intent(this, TrackWalkActivity::class.java) // Jump to TrackWalkActivity
-            startActivity(intent)
+            showPetSelectionDialog() // Show the dialog to select a pet
+//            val intent = Intent(this, TrackWalkActivity::class.java) // Jump to TrackWalkActivity
+//            startActivity(intent)
         }
+
+
 
         // Initialize RecyclerView and its adapter
         recyclerView = findViewById(R.id.recyclerViewWalks)
@@ -60,7 +66,6 @@ class WalkActivity : AppCompatActivity() {
         refreshWalks() // Refresh the walk list when returning to the activity
     }
 
-
     private fun refreshWalks() {
         val db = AppDatabase.getDatabase(this)
         lifecycleScope.launch {
@@ -69,9 +74,7 @@ class WalkActivity : AppCompatActivity() {
         }
     }
 
-
      //Load walks from the database on a background thread and update the RecyclerView.
-
     private fun loadWalks() {
         val database = AppDatabase.getDatabase(this)
         CoroutineScope(Dispatchers.IO).launch {
@@ -81,7 +84,6 @@ class WalkActivity : AppCompatActivity() {
             }
         }
     }
-
 
      //swipe-to-delete functionality for removing walks from the list and database.
     private fun setupSwipeToDelete() {
@@ -109,5 +111,62 @@ class WalkActivity : AppCompatActivity() {
         // Attach the swipe-to-delete callback to the RecyclerView
         val itemTouchHelper = ItemTouchHelper(itemTouchHelperCallback)
         itemTouchHelper.attachToRecyclerView(recyclerView)
+    }
+
+    private var selectedPet: Pet? = null // To store the selected pet for the walk.
+
+    private fun showPetSelectionDialog() {
+        lifecycleScope.launch {
+            val petList = AppDatabase.getDatabase(this@WalkActivity).petDao().getAllPets()
+            val pets = petList.firstOrNull() // Get the first emitted value of Flow.
+            if (pets.isNullOrEmpty()) {
+                Toast.makeText(
+                    this@WalkActivity,
+                    "No pets available for this walk.",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@launch
+            }
+
+            val petNames = pets.map { it.name }.toTypedArray()
+
+            AlertDialog.Builder(this@WalkActivity)
+                .setTitle("Select Pet")
+                .setItems(petNames) { _, which ->
+                    selectedPet = pets[which]
+                    Toast.makeText(this@WalkActivity, "Selected ${selectedPet?.name}", Toast.LENGTH_SHORT).show()
+
+                    // Start TrackWalkActivity and pass the pet info
+                    val intent = Intent(this@WalkActivity, TrackWalkActivity::class.java)
+                    intent.putExtra("PET_ID", selectedPet?.id)
+                    intent.putExtra("PET_NAME", selectedPet?.name)
+                    startActivity(intent)
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+
+        }
+    }
+
+    private fun saveWalk(routeJson: String, distance: Float, duration: Int, steps: Int) {
+        if (selectedPet == null) {
+            Toast.makeText(this, "Please select a pet before starting the walk.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        lifecycleScope.launch {
+            val walk = Walk(
+                distance = distance,
+                duration = duration,
+                steps = steps,
+                timestamp = System.currentTimeMillis(),
+                routeJson = routeJson,
+                petId = selectedPet!!.id,
+                petName = selectedPet!!.name
+            )
+            AppDatabase.getDatabase(this@WalkActivity).walkDao().insertWalk(walk)
+            Toast.makeText(this@WalkActivity, "Walk saved for ${selectedPet?.name}.", Toast.LENGTH_SHORT).show()
+            loadWalks() // Refresh the list of walks
+        }
     }
 }
