@@ -1,12 +1,19 @@
 package com.example.petcareapp
 
-import androidx.room.*
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
 
 @Dao
 interface FeedingLogDao {
-    @Insert
-    suspend fun insertLog(log: FeedingLog): Long
 
-    @Query("SELECT * FROM feeding_logs WHERE petId = :petId ORDER BY timestamp DESC")
-    suspend fun getLogsForPet(petId: Int): List<FeedingLog>
+    @Insert
+    suspend fun insertFeedingLog(feedingLog: FeedingLog)
+
+    @Delete
+    suspend fun deleteFeedingLog(feedingLog: FeedingLog)
+
+    @Query("SELECT * FROM feedinglog ORDER BY timestamp DESC")
+    suspend fun getAllFeedingLogs(): List<FeedingLog>
 }

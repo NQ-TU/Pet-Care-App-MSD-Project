@@ -7,14 +7,12 @@
     android:layout_height="match_parent"
     tools:context=".WalkActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/walk_toolbar"
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_layout"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:layout_constraintTop_toTopOf="parent"
-        app:title="Walks"
-        app:titleTextColor="@android:color/white" />
+        android:layout_height="wrap_content"
+        app:title="Track a Walk" />
 
     <Button
         android:id="@+id/buttonGoForWalk"
@@ -22,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:text="Go for a Walk"
-        app:layout_constraintTop_toBottomOf="@id/walk_toolbar"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

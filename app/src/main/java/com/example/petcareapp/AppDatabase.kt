@@ -5,11 +5,12 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [Pet::class, Walk::class], version = 3, exportSchema = false)
+@Database(entities = [Pet::class, Walk::class, FeedingLog::class], version = 5, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun petDao(): PetDao
     abstract fun walkDao(): WalkDao
+    abstract fun feedingLogDao(): FeedingLogDao
 
     companion object {
         @Volatile
