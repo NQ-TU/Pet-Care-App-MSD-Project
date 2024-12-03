@@ -22,12 +22,11 @@ class PetProfilesActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_pet_profiles)
 
-//        Toolbar, can't get it to go back to mainactivity when back is pressed, I feel its something simple.
-        val toolbar = findViewById<Toolbar>(R.id.pet_profile_toolbar)
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
+        supportActionBar?.title = "Pet Profiles"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

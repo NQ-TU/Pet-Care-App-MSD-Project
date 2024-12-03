@@ -7,14 +7,12 @@
     android:layout_height="match_parent"
     tools:context=".FeedingLogsActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/feeding_toolbar"
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_layout"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        app:title="Feeding Logs"
-        app:titleTextColor="@android:color/white"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_height="wrap_content"
+        app:title="Feeding Logs" />
 
     <Button
         android:id="@+id/buttonLogFeeding"
@@ -22,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:text="Log Feeding"
-        app:layout_constraintTop_toBottomOf="@id/feeding_toolbar"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -36,6 +34,5 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         tools:listitem="@layout/item_feeding_log" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
