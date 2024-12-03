@@ -22,5 +22,10 @@ class PetRepository(private val petDao: PetDao) {
     suspend fun delete(pet: Pet) {
         petDao.deletePet(pet)
     }
+
+    fun getPetById(id: Int): LiveData<Pet> {
+        return petDao.getPetById(id)
+    }
+
 }
 

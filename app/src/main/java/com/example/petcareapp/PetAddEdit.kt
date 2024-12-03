@@ -36,15 +36,34 @@ class PetAddEdit : AppCompatActivity() {
         setupWeightSeekBar()
         setupBirthdatePicker()
 
+
+        val petId = intent.getIntExtra("EXTRA_PET_ID", -1)
+
+        if (petId != -1) {
+            petViewModel.getPetById(petId).observe(this) { pet ->
+                nameEditText.setText(pet.name)
+                breedEditText.setText(pet.breed)
+                birthdateEditText.setText(pet.birthdate)
+                seekBarPetWeight.progress = pet.weight?.toInt() ?: 0
+                notesEditText.setText(pet.notes)
+            }
+        }
+
         saveButton.setOnClickListener {
             val pet = Pet(
+                id = if (petId != -1) petId else 0,
                 name = nameEditText.text.toString(),
                 breed = breedEditText.text.toString(),
                 birthdate = birthdateEditText.text.toString(),
                 weight = weightTextView.text.split(" ").get(1).toFloat(),
                 notes = notesEditText.text.toString()
             )
-            petViewModel.insertPet(pet)
+            if (petId != -1) {
+                petViewModel.updatePet(pet)
+            }
+            else {
+                petViewModel.insertPet(pet)
+            }
             finish()
         }
     }

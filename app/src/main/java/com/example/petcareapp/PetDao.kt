@@ -17,4 +17,8 @@ interface PetDao {
 
     @Query("SELECT * FROM pets ORDER BY name ASC")
     fun getAllPets(): Flow<List<Pet>>
+
+    @Query("SELECT * FROM pets WHERE id = :id")
+    fun getPetById(id: Int): LiveData<Pet>
+
 }

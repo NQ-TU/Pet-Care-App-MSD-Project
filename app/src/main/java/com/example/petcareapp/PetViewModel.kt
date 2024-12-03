@@ -20,8 +20,15 @@ class PetViewModel(private val repository: PetRepository) : ViewModel() {
     }
 
     fun deletePet(pet: Pet) = viewModelScope.launch {
-        repository.delete(pet)
+        viewModelScope.launch {
+            repository.delete(pet)
+        }
     }
+
+    fun getPetById(id: Int): LiveData<Pet> {
+        return repository.getPetById(id)
+    }
+
 }
 
 

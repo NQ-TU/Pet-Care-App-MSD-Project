@@ -38,7 +38,20 @@ class PetProfilesActivity : AppCompatActivity() {
 
         // Setup RecyclerView and Adapter
         recyclerView = findViewById(R.id.recyclerViewPets)
-        petAdapter = PetAdapter(emptyList())
+        petAdapter = PetAdapter(
+            pets = emptyList(),
+            onEditClick = { pet ->
+                // Edit pet
+                val intent = Intent(this, PetAddEdit::class.java)
+                intent.putExtra("EXTRA_PET_ID", pet.id)
+                startActivity(intent)
+            },
+            onDeleteClick = { pet ->
+                // Delete pet
+                petViewModel.deletePet(pet)
+            }
+        )
+//        petAdapter = PetAdapter(emptyList())
         recyclerView.adapter = petAdapter
 
         // Setup ViewModel
