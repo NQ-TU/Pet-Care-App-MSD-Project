@@ -79,7 +79,7 @@ class WalkAdapter(private var walks: List<Walk>) :
                 val encodedPath = PolyUtil.encode(routeList)
                 // Build the static map URL
                 val staticMapUrl = "https://maps.googleapis.com/maps/api/staticmap?" +
-                        "size=400x400&path=enc:$encodedPath&key=YOUR_GOOGLE_MAPS_API_KEY"
+                        "size=400x400&path=enc:$encodedPath&key=AIzaSyDCDphkg8XYoT52uNMZjMUzgFWlnwCRHTc"
 
                 // Load the map preview using Glide
                 Glide.with(holder.itemView.context)
