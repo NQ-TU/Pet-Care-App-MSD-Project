@@ -16,4 +16,7 @@ interface FeedingLogDao {
 
     @Query("SELECT * FROM feedinglog ORDER BY timestamp DESC")
     suspend fun getAllFeedingLogs(): List<FeedingLog>
+
+    @Query("SELECT * FROM feedinglog ORDER BY timestamp DESC LIMIT 1")
+    suspend fun getMostRecentFeedingLog(): FeedingLog?
 }

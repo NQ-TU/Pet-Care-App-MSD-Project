@@ -9,42 +9,101 @@
     android:background="@color/colorPrimary"
     tools:context=".MainActivity">
 
-    <!-- Top Section, Needs work
-      Better to finish this once we set up all the activities as this section
-      requires data from them to display the best way possible
-    -->
-    <FrameLayout
-        android:id="@+id/topSection"
+    <!-- Recent Feeding Log Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/recentFeedingLogCard"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.5">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="We can set this up once we have app almost finished."
-            android:textSize="18sp"
-            android:textColor="@android:color/white"
-            android:layout_gravity="center" />
-    </FrameLayout>
+        android:layout_margin="12dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp">
 
-    <!-- Bottom Section, Could do with asthetic updates  -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/recentFeedingLogTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Recent Feeding Log"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/recentFeedingLogDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Feeding log details will be shown here."
+                android:textSize="14sp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Recent Walk Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/recentWalkCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/recentFeedingLogCard"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="12dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/recentWalkTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Recent Walk"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp" />
+
+            <ImageView
+                android:id="@+id/recentWalkMap"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:scaleType="centerCrop"
+                android:layout_marginBottom="8dp"
+                android:src="@drawable/ic_launcher_background" />
+
+            <TextView
+                android:id="@+id/recentWalkDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Walk details will be shown here."
+                android:textSize="14sp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Bottom Section, GridLayout with buttons -->
     <androidx.cardview.widget.CardView
         android:id="@+id/bottomSection"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:cardElevation="4dp"
         app:cardCornerRadius="12dp"
-        app:layout_constraintTop_toBottomOf="@id/topSection"
+        app:layout_constraintTop_toBottomOf="@id/recentWalkCard"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_percent="0.5"
+        android:layout_marginTop="16dp"
         android:background="@color/white">
 
-        <!-- GridLayout with 4 Buttons -->
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -53,7 +112,7 @@
             android:columnCount="2"
             android:rowCount="2">
 
-            <!-- Card Button, Walk activity -->
+            <!-- Card Button, Track A Walk -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/walkActivityCard"
                 android:layout_width="0dp"
@@ -73,7 +132,7 @@
                         android:layout_width="84dp"
                         android:layout_height="84dp"
                         android:src="@drawable/walking_activity"
-                        app:tint="@color/white"/>
+                        app:tint="@color/white" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -85,7 +144,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Card Button, Feeding Activity -->
+            <!-- Card Button, Feeding Logger -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/feedingLogsCard"
                 android:layout_width="0dp"
@@ -95,28 +154,26 @@
                 android:layout_margin="8dp"
                 app:cardCornerRadius="8dp"
                 app:cardElevation="2dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@color/colorPrimary">
-                <ImageView
-                    android:layout_width="84dp"
-                    android:layout_height="84dp"
-                    android:src="@drawable/feeding_activity"
-                    app:tint="@color/white"
-                    />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Feeding Logger"
-                    android:textSize="16sp"
-                    android:textColor="@android:color/white"
-                    android:layout_marginTop="4dp"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
                     android:gravity="center"
-                    />
-            </LinearLayout>
+                    android:background="@color/colorPrimary">
+                    <ImageView
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
+                        android:src="@drawable/feeding_activity"
+                        app:tint="@color/white" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Feeding Logger"
+                        android:textSize="16sp"
+                        android:textColor="@android:color/white"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center" />
+                </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <!-- Card Button, Pet Profiles -->
@@ -129,26 +186,26 @@
                 android:layout_margin="8dp"
                 app:cardCornerRadius="8dp"
                 app:cardElevation="2dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@color/colorPrimary">
-                <ImageView
-                    android:layout_width="84dp"
-                    android:layout_height="84dp"
-                    android:src="@drawable/pet_profiles"
-                    app:tint="@color/white" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Pet Profiles"
-                    android:textSize="16sp"
-                    android:textColor="@android:color/white"
-                    android:layout_marginTop="4dp"
-                    android:gravity="center" />
-            </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@color/colorPrimary">
+                    <ImageView
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
+                        android:src="@drawable/pet_profiles"
+                        app:tint="@color/white" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pet Profiles"
+                        android:textSize="16sp"
+                        android:textColor="@android:color/white"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center" />
+                </LinearLayout>
             </androidx.cardview.widget.CardView>
 
             <!-- Card Button, Settings -->
@@ -160,30 +217,30 @@
                 android:layout_columnWeight="1"
                 android:layout_margin="8dp"
                 app:cardCornerRadius="8dp"
-                app:cardElevation="2dp" >
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@color/colorPrimary">
-                <ImageView
-                    android:layout_width="84dp"
-                    android:layout_height="84dp"
-                    android:src="@drawable/settings"
-                    app:tint="@color/white"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Settings"
-                    android:textSize="16sp"
-                    android:textColor="@android:color/white"
-                    android:layout_marginTop="4dp"
-                    android:gravity="center" />
+                app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@color/colorPrimary">
+                    <ImageView
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
+                        android:src="@drawable/settings"
+                        app:tint="@color/white" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Settings"
+                        android:textSize="16sp"
+                        android:textColor="@android:color/white"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-
         </GridLayout>
     </androidx.cardview.widget.CardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

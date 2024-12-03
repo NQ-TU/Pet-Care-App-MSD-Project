@@ -13,7 +13,6 @@ interface WalkDao {
     @Insert
     suspend fun insertWalk(walk: Walk): Long
 
-
     //Retrieves a walk by its unique ID.
     @Query("SELECT * FROM walks WHERE id = :walkId")
     suspend fun getWalkById(walkId: Int): Walk
@@ -23,6 +22,8 @@ interface WalkDao {
     @Query("SELECT * FROM walks ORDER BY timestamp DESC")
     suspend fun getAllWalks(): List<Walk>
 
+    @Query("SELECT * FROM walks ORDER BY timestamp DESC LIMIT 1")
+    suspend fun getMostRecentWalk(): Walk?
 
     //Deletes a specific walk from the database.
     @Delete
