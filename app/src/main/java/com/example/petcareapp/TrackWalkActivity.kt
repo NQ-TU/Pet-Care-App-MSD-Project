@@ -53,10 +53,22 @@ class TrackWalkActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var buttonStart: Button
     private lateinit var buttonPause: Button
     private lateinit var buttonFinish: Button
+    private var selectedPetId: Int? = null
+    private var selectedPetName: String? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_track_walk)
+
+        selectedPetId = intent.getIntExtra("PET_ID", -1)
+        selectedPetName = intent.getStringExtra("PET_NAME")
+
+        if (selectedPetId == -1 || selectedPetName == null) {
+            Toast.makeText(this, "No pet selected for this walk.", Toast.LENGTH_SHORT).show()
+            finish() // Exit the activity if no pet is selected
+            return
+        }
 
         // Initialize UI elements
         textViewDistance = findViewById(R.id.textViewDistance)
@@ -65,6 +77,8 @@ class TrackWalkActivity : AppCompatActivity(), OnMapReadyCallback {
         buttonStart = findViewById(R.id.buttonStart)
         buttonPause = findViewById(R.id.buttonPause)
         buttonFinish = findViewById(R.id.buttonFinish)
+
+        Toast.makeText(this, "Walking with $selectedPetName", Toast.LENGTH_SHORT).show()
 
         // Initially hide pause and finish buttons
         buttonPause.isEnabled = false
@@ -159,13 +173,16 @@ class TrackWalkActivity : AppCompatActivity(), OnMapReadyCallback {
         val notes = findViewById<EditText>(R.id.editTextNotes).text.toString()
 
         val duration = ((System.currentTimeMillis() - startTime) / 1000).toInt()
+
         val walk = Walk(
             distance = distance.toFloat(),
             duration = duration,
             steps = calculateSteps(distance),
             timestamp = System.currentTimeMillis(),
             routeJson = serializeRoute(route),
-            notes = if (notes.isBlank()) null else notes
+            notes = if (notes.isBlank()) null else notes,
+            petId = selectedPetId!!,
+            petName = selectedPetName!!
         )
 
         // Save walk data to database
@@ -176,10 +193,10 @@ class TrackWalkActivity : AppCompatActivity(), OnMapReadyCallback {
 
             Toast.makeText(
                 this@TrackWalkActivity,
-                "Walk saved with ID: $walkId",
+                "Walk saved for $selectedPetName with ID: $walkId",
                 Toast.LENGTH_LONG
             ).show()
-            finish()
+            finish() // Exit activity after saving
         }
     }
 

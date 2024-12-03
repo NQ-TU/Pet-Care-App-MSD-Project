@@ -31,7 +31,9 @@ class WalkAdapter(private var walks: List<Walk>) :
         val textViewSteps: TextView = view.findViewById(R.id.textViewSteps)
         val textViewNotes: TextView = view.findViewById(R.id.textViewNotes)
         val imageViewMapPreview: ImageView = view.findViewById(R.id.imageViewMapPreview)
+        val textViewPetName: TextView = view.findViewById(R.id.textViewPetName)
     }
+
 
     /**
      * Called to create a new ViewHolder instance for a RecyclerView item.
@@ -62,6 +64,8 @@ class WalkAdapter(private var walks: List<Walk>) :
         // Display walk details
         holder.textViewDistance.text = "Distance: ${"%.2f".format(walk.distance / 1000)} km" // Convert meters to kilometers
         holder.textViewDuration.text = "Duration: ${walk.duration / 60}:${walk.duration % 60}" // Format as minutes:seconds
+        holder.textViewPetName.text = "Pet: ${walk.petName}"
+
 
         // Display step count and notes or a default message
         holder.textViewSteps.text = "Steps: ${walk.steps}"
