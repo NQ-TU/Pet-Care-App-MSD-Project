@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="4dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Pet Icon -->
+        <ImageView
+            android:id="@+id/imageViewPetIcon"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@drawable/pet_profiles"
+            android:layout_alignParentStart="true"
+            android:layout_marginEnd="16dp"
+            android:layout_centerVertical="true" />
+
+        <!-- Pet Name -->
+        <TextView
+            android:id="@+id/textViewPetName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/imageViewPetIcon"
+            android:text="Pet Name"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"
+            android:layout_alignParentTop="true" />
+
+        <!-- Pet Breed -->
+        <TextView
+            android:id="@+id/textViewPetBreed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/imageViewPetIcon"
+            android:layout_below="@id/textViewPetName"
+            android:text="Breed: Not Stated"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Pet Age -->
+        <TextView
+            android:id="@+id/textViewPetAge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/imageViewPetIcon"
+            android:layout_below="@id/textViewPetBreed"
+            android:text="Age: Not Stated"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Pet Weight -->
+        <TextView
+            android:id="@+id/textViewPetWeight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/imageViewPetIcon"
+            android:layout_below="@id/textViewPetAge"
+            android:text="Weight: Not Stated"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Pet Notes -->
+        <TextView
+            android:id="@+id/textViewPetNotes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/imageViewPetIcon"
+            android:layout_below="@id/textViewPetWeight"
+            android:text="Notes: Not Stated"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Delete Button -->
+        <ImageButton
+            android:id="@+id/buttonDeletePet"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_delete"
+            android:contentDescription="Delete Pet"/>
+
+        <!-- Edit Button -->
+        <ImageButton
+            android:id="@+id/buttonEditPet"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_toStartOf="@id/buttonDeletePet"
+            android:layout_centerVertical="true"
+            android:background="@null"
+            android:src="@drawable/add_icon"
+            android:contentDescription="Edit Pet"/>
+
+
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

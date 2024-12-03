@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".PetAddEdit">
+
+    <TextView
+        android:id="@+id/tvEnterPetDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enter Pet Details"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:background="?attr/colorPrimary"
+        android:textColor="@android:color/white"
+        android:padding="16dp"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <EditText
+        android:id="@+id/edit_pet_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/pet_name_hint"
+        android:inputType="textPersonName"
+        app:layout_constraintTop_toBottomOf="@+id/tvEnterPetDetails"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginHorizontal="16dp"/>
+
+    <EditText
+        android:id="@+id/edit_pet_breed"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/pet_breed_hint"
+        android:inputType="textPersonName"
+        app:layout_constraintTop_toBottomOf="@id/edit_pet_name"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"
+        android:layout_marginHorizontal="16dp"/>
+
+    <EditText
+        android:id="@+id/edit_pet_age"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/pet_birthdate_hint"
+        android:focusable="false"
+        android:clickable="true"
+        android:cursorVisible="false"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/edit_pet_breed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginHorizontal="16dp"/>
+
+    <LinearLayout
+        android:id="@+id/layout_weight"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        app:layout_constraintTop_toBottomOf="@id/edit_pet_age"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <SeekBar
+            android:id="@+id/seekBar_pet_weight"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="3"
+            android:max="120"
+            android:progressDrawable="@color/colorPrimary"
+            android:thumbTint="@color/darkerBlue"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:id="@+id/weightTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Weight: 0 Kilograms"
+            android:textSize="18sp"
+            android:gravity="center_vertical"/>
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/edit_pet_notes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/pet_notes_hint"
+        android:inputType="textMultiLine"
+        app:layout_constraintTop_toBottomOf="@id/layout_weight"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"
+        android:layout_marginHorizontal="16dp"/>
+
+    <Button
+        android:id="@+id/button_save"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/save_pet"
+        app:layout_constraintTop_toBottomOf="@id/edit_pet_notes"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginHorizontal="16dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
