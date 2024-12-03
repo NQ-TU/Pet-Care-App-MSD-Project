@@ -12,26 +12,71 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
+        <!-- Pet Icon -->
         <ImageView
             android:id="@+id/imageViewPetIcon"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
             android:src="@drawable/pet_profiles"
-            android:layout_alignParentStart="true"/>
+            android:layout_alignParentStart="true"
+            android:layout_marginEnd="16dp"
+            android:layout_centerVertical="true" />
 
+        <!-- Pet Name -->
         <TextView
             android:id="@+id/textViewPetName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toEndOf="@id/imageViewPetIcon"
-            android:layout_marginStart="16dp"
             android:text="Pet Name"
-            android:textSize="16sp"
-            android:textStyle="bold"/>
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"
+            android:layout_alignParentTop="true" />
 
-<!--        We can add more to this, jsut need to get basic implementation down-->
+        <!-- Pet Breed -->
+        <TextView
+            android:id="@+id/textViewPetBreed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/imageViewPetIcon"
+            android:layout_below="@id/textViewPetName"
+            android:text="Breed: Not Stated"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Pet Age -->
+        <TextView
+            android:id="@+id/textViewPetAge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/imageViewPetIcon"
+            android:layout_below="@id/textViewPetBreed"
+            android:text="Age: Not Stated"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Pet Weight -->
+        <TextView
+            android:id="@+id/textViewPetWeight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/imageViewPetIcon"
+            android:layout_below="@id/textViewPetAge"
+            android:text="Weight: Not Stated"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Pet Notes -->
+        <TextView
+            android:id="@+id/textViewPetNotes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/imageViewPetIcon"
+            android:layout_below="@id/textViewPetWeight"
+            android:text="Notes: Not Stated"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
 
     </RelativeLayout>
 </androidx.cardview.widget.CardView>
-
-
